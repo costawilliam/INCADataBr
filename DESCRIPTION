@@ -1,0 +1,37 @@
+Package: INCADataBr
+Type: Package
+Title: Read and Process Hospital Cancer Registry Data from INCA
+Version: 0.1.0
+Authors@R: person("William Jackson", "da Costa",
+                  email = "costawilliam@feevale.br",
+                  role = c("aut", "cre", "cph"))
+Description: Reads, standardizes and recodes microdata from the Brazilian
+    Hospital Cancer Registry ('Registro Hospitalar de Cancer', RHC),
+    maintained by the National Cancer Institute ('Instituto Nacional de
+    Cancer Jose Alencar Gomes da Silva', INCA). The registry collects
+    records of cancer cases treated in Brazilian hospitals and distributes
+    them as yearly 'DBF' files through the 'IntegradorRHC' system. This
+    package imports those files, applies the official data dictionary to
+    label categorical variables such as sex, race/color, alcohol and
+    tobacco consumption, tumor staging and primary site (ICD-10), and
+    provides tabulation helpers for exploratory analysis. It is a complete
+    rewrite, designed for publication, of a package first developed as an
+    undergraduate thesis at Feevale University in 2019.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.1.0)
+Imports:
+    foreign,
+    stats,
+    utils
+Suggests:
+    ggplot2,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+URL: https://github.com/costawilliam/incadatabr
+BugReports: https://github.com/costawilliam/incadatabr/issues
+RoxygenNote: 7.3.2
