@@ -1,0 +1,60 @@
+---
+title: "Getting started with INCADataBr"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with INCADataBr}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+The Hospital Cancer Registry (*Registro Hospitalar de Câncer*, RHC) collects
+records of cancer cases treated in Brazilian hospitals. INCA distributes the
+microdata as yearly DBF files through the IntegradorRHC system. This vignette
+shows the basic workflow using the synthetic example data shipped with the
+package; with real data, the first step would be `read_rhc()` on the
+downloaded files.
+
+```{r setup}
+library(INCADataBr)
+```
+
+## Example data
+
+```{r}
+rhc <- rhc_example()
+head(rhc)
+```
+
+## Labelling categorical variables
+
+The DBF files store categories as numeric codes. `process_rhc()` converts
+them into labelled factors using the official dictionary, in Portuguese
+(default) or English:
+
+```{r}
+processed <- process_rhc(rhc)
+table(processed$SEXO)
+table(processed$RACACOR)
+```
+
+The dictionary itself is available for inspection:
+
+```{r}
+rhc_dictionary()
+```
+
+## Tabulating cases
+
+`count_cases()` is the workhorse for exploratory analysis. Missing values
+are kept as their own category, which matters for RHC variables with
+incomplete recording, such as alcohol and tobacco consumption:
+
+```{r}
+count_cases(processed, "SEXO")
+count_cases(processed, "TABAGISM")
+count_cases(processed, "UFUH", "SEXO")
+```
